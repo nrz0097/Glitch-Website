@@ -178,7 +178,7 @@ export default function GlitchCoffeeLanding() {
   const GOFOOD_LINK = "https://gofood.co.id/balikpapan/restaurant/toko-kopi-glitch-coffee-stadion-batakan--f5005098-6a23-40fe-8b0e-79b0126191b6";
   const SHOPEE_LINK = "https://shopee.co.id/now-food/shop/22328224?deep_and_deferred=1&shareChannel=copy_link&stm_medium=referral&stm_source=https%3A%2F%2Flnk.bio%2F-rw&uls_trackid=54vtd5gl00pv";
   const WA_EVENT_LINK = "https://wa.me/6289527539529?text=Halo%20kak%2C%20aku%20mau%20tanya-tanya%20untuk%20event%20dong!";
-  const APP_WEB_LINK = "https://glitch-cofee.web.app/";
+  const APP_WEB_LINK = "https://glitch-coffee.web.app/";
   const APP_APK_LINK = "https://wucfdjntbrsakvwxuoer.supabase.co/storage/v1/object/public/glitch-apk/releases/1795833429662-app-release.apk";
 
   useEffect(() => {
@@ -537,7 +537,7 @@ export default function GlitchCoffeeLanding() {
 
         {/* Glitch Coffee App Section */}
         <Section id="app">
-          <div className="col-span-12 md:col-span-6 p-8 md:p-16 grid-line-v flex flex-col justify-between bg-[#080808]">
+          <div className="order-2 md:order-1 col-span-12 md:col-span-6 p-8 md:p-16 grid-line-v flex flex-col justify-between bg-[#080808]">
             <motion.div {...fadeIn}>
               <div className="flex items-center gap-2.5 mb-4">
                 <span className="font-code text-xs text-muted-foreground uppercase tracking-widest">{t.appLabel}</span>
@@ -580,7 +580,7 @@ export default function GlitchCoffeeLanding() {
             </span>
           </div>
 
-          <div className="col-span-12 md:col-span-6 relative min-h-[420px] md:min-h-[560px] bg-black overflow-hidden flex items-center justify-center p-8 md:p-12">
+          <div className="order-1 md:order-2 col-span-12 md:col-span-6 relative min-h-[380px] md:min-h-[560px] bg-black overflow-hidden flex items-center justify-center p-8 md:p-12 border-b border-[#333] md:border-b-0">
             <div className="relative w-full h-[380px] md:h-[480px]">
               <Image
                 src="/images/app-mockup.webp"
