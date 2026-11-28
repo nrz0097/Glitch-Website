@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Instagram, MapPin, MessageCircle, Clock, HelpCircle, PhoneCall, Languages, Coffee, Menu, ChevronDown, ChevronUp, Bike, Package, ThumbsUp, Snowflake, Flame, UtensilsCrossed, Download, FileText } from "lucide-react";
+import { Instagram, MapPin, MessageCircle, Clock, HelpCircle, PhoneCall, Languages, Coffee, Menu, ChevronDown, ChevronUp, Bike, Package, ThumbsUp, Snowflake, Flame, UtensilsCrossed, Download, FileText, Smartphone, Globe, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,6 +33,7 @@ const translations = {
     navGallery: "Gallery",
     navLocation: "Location",
     navOrder: "Order",
+    navApp: "App",
     heroEst: "Established 2024",
     heroHeadline: "Step Into\nThe Static",
     heroDesc: "No need to dress up, no need to keep up appearances. Here is a place to pause for a moment from the world's noise. Sit down, enjoy your coffee, and just be yourself.",
@@ -56,6 +57,14 @@ const translations = {
     bottleTitle: "GLITCH MODULE",
     bottleDesc: "Enjoy Glitch Coffee in every format. Engineered for delivery, ready on demand. Available in 250 ml and 1 Liter bottle formats.",
     joinPO: "ORDER NOW!",
+    appLabel: "Glitch Mobile — 03",
+    appTitle: "The Glitch\nIn Your Pocket.",
+    appDesc: "Skip the queue with Dine-In & Pick Up ordering, collect loyalty stamps for free coffee, and unlock exclusive app-only vouchers. Access directly via Web App or download the Android APK.",
+    appWebBtn: "Open Web App",
+    appApkBtn: "Download Android APK",
+    appHighlights: ["Dine-In & Pick Up", "10 Stamp Rewards", "Exclusive Vouchers"],
+    appBetaBadge: "BETA",
+    appNote: "PUBLIC BETA • APP IS STILL IN EARLY DEVELOPMENT",
     merchPO: "SOON!",
     limitedStock: "LIMITED PER PRODUCTION CYCLE",
     merchTitle: "The Glitch Gear",
@@ -84,6 +93,7 @@ const translations = {
     navGallery: "Galeri",
     navLocation: "Lokasi",
     navOrder: "Pesan",
+    navApp: "Aplikasi",
     heroEst: "Sejak 2024",
     heroHeadline: "Step Into\nThe Static",
     heroDesc: "Gak perlu dandan rapi, gak perlu jaga imej. Di sini tempatnya buat jeda sebentar dari bisingnya dunia. Duduk, nikmatin kopi, dan jadi diri sendiri aja.",
@@ -107,6 +117,14 @@ const translations = {
     bottleTitle: "GLITCH MODUL",
     bottleDesc: "Nikmati Glitch Coffee di setiap format. Dirancang untuk pengiriman, siap on-demand. Kini varian 250 ml dan varian besar (1 Liter) sudah tersedia.",
     joinPO: "PESAN SEKARANG!",
+    appLabel: "Aplikasi Glitch — 03",
+    appTitle: "Glitch Dalam\nGenggaman.",
+    appDesc: "Pesan lebih praktis lewat Dine-In & Pick Up, kumpulkan stamp loyalti untuk kopi gratis, dan nikmati voucher eksklusif. Tersedia langsung via Web App atau unduh APK Android.",
+    appWebBtn: "Buka Web App",
+    appApkBtn: "Unduh APK Android",
+    appHighlights: ["Pesan Dine-In & Pick Up", "Hadiah 10 Stamp", "Voucher Eksklusif"],
+    appBetaBadge: "BETA",
+    appNote: "VERSI BETA • APLIKASI MASIH DALAM TAHAP PENGEMBANGAN",
     merchPO: "SEGERA!",
     limitedStock: "PRODUKSI TERBATAS PER BATCH",
     merchTitle: "The Glitch Gear",
@@ -160,6 +178,8 @@ export default function GlitchCoffeeLanding() {
   const GOFOOD_LINK = "https://gofood.co.id/balikpapan/restaurant/toko-kopi-glitch-coffee-stadion-batakan--f5005098-6a23-40fe-8b0e-79b0126191b6";
   const SHOPEE_LINK = "https://shopee.co.id/now-food/shop/22328224?deep_and_deferred=1&shareChannel=copy_link&stm_medium=referral&stm_source=https%3A%2F%2Flnk.bio%2F-rw&uls_trackid=54vtd5gl00pv";
   const WA_EVENT_LINK = "https://wa.me/6289527539529?text=Halo%20kak%2C%20aku%20mau%20tanya-tanya%20untuk%20event%20dong!";
+  const APP_WEB_LINK = "https://glitch-cofee.web.app/";
+  const APP_APK_LINK = "https://wucfdjntbrsakvwxuoer.supabase.co/storage/v1/object/public/glitch-apk/releases/1795833429662-app-release.apk";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -184,6 +204,7 @@ export default function GlitchCoffeeLanding() {
       <a href="#menu" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-muted-foreground transition-colors uppercase font-code tracking-tight">{t.navMenu}</a>
       <a href="#merchandise" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-muted-foreground transition-colors uppercase font-code tracking-tight">{t.navMerch}</a>
       <a href="#delivery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-muted-foreground transition-colors uppercase font-code tracking-tight">{t.navOrder}</a>
+      <a href="#app" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-muted-foreground transition-colors uppercase font-code tracking-tight">{t.navApp}</a>
       <a href="#gallery" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-muted-foreground transition-colors uppercase font-code tracking-tight">{t.navGallery}</a>
       <a href="#location" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-muted-foreground transition-colors uppercase font-code tracking-tight">{t.navLocation}</a>
     </>
@@ -511,6 +532,64 @@ export default function GlitchCoffeeLanding() {
               </a>
             </div>
             <span className="font-code text-xs uppercase mt-12 block text-center relative z-10">{t.limitedStock}</span>
+          </div>
+        </Section>
+
+        {/* Glitch Coffee App Section */}
+        <Section id="app">
+          <div className="col-span-12 md:col-span-6 p-8 md:p-16 grid-line-v flex flex-col justify-between bg-[#080808]">
+            <motion.div {...fadeIn}>
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="font-code text-xs text-muted-foreground uppercase tracking-widest">{t.appLabel}</span>
+                <span className="font-code text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-white/30 text-white bg-white/10">
+                  {t.appBetaBadge}
+                </span>
+              </div>
+              <h3 className="font-headline font-black text-4xl md:text-5xl uppercase mb-6 whitespace-pre-line">{t.appTitle}</h3>
+              <p className="font-body text-muted-foreground mb-8">
+                {t.appDesc}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mb-10">
+                {t.appHighlights.map((item, idx) => (
+                  <span
+                    key={idx}
+                    className="font-code text-[11px] uppercase tracking-wider border border-white/20 px-3 py-1.5 text-white/90 bg-white/[0.03]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a href={APP_WEB_LINK} target="_blank" rel="noopener noreferrer" className="flex-1">
+                  <Button variant="default" className="bg-white text-black hover:bg-zinc-200 rounded-none font-code uppercase w-full h-14 transition-colors flex items-center justify-center gap-2">
+                    <Globe className="w-4 h-4" /> {t.appWebBtn} <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                  </Button>
+                </a>
+                <a href={APP_APK_LINK} download="Glitch-Coffee-App.apk" target="_blank" rel="noopener noreferrer" className="flex-1">
+                  <Button variant="outline" className="rounded-none border-white/20 hover:border-white hover:bg-white hover:text-black font-code uppercase w-full h-14 transition-all flex items-center justify-center gap-2">
+                    <Smartphone className="w-4 h-4" /> {t.appApkBtn} <Download className="w-3.5 h-3.5 opacity-70" />
+                  </Button>
+                </a>
+              </div>
+            </motion.div>
+
+            <span className="font-code text-xs text-muted-foreground uppercase mt-12 tracking-widest block">
+              {t.appNote}
+            </span>
+          </div>
+
+          <div className="col-span-12 md:col-span-6 relative min-h-[420px] md:min-h-[560px] bg-black overflow-hidden flex items-center justify-center p-8 md:p-12">
+            <div className="relative w-full h-[380px] md:h-[480px]">
+              <Image
+                src="/images/app-mockup.webp"
+                alt="Glitch Coffee Mobile App Mockup"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain hover:scale-105 transition-transform duration-700"
+              />
+            </div>
           </div>
         </Section>
 
